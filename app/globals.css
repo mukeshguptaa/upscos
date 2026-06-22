@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800;
+}
+
+/* Basic typography for rendered Markdown lessons. */
+.prose-lesson h1 { @apply text-2xl font-bold mt-6 mb-3; }
+.prose-lesson h2 { @apply text-xl font-bold mt-5 mb-2; }
+.prose-lesson h3 { @apply text-lg font-semibold mt-4 mb-2; }
+.prose-lesson p { @apply my-3 leading-relaxed; }
+.prose-lesson ul { @apply list-disc pl-6 my-3 space-y-1; }
+.prose-lesson ol { @apply list-decimal pl-6 my-3 space-y-1; }
+.prose-lesson strong { @apply font-semibold text-slate-900; }
+.prose-lesson code { @apply bg-slate-100 px-1 rounded text-sm; }

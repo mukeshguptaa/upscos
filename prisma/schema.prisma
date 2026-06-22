@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Chapter {
+  id        String   @id @default(cuid())
+  title     String
+  // Raw text extracted from the uploaded PDF.
+  content   String
+  // Path to the stored PDF on disk.
+  pdfPath   String?
+  createdAt DateTime @default(now())
+
+  // Cached teaching lesson (systems-thinking explanation).
+  lesson    String?
+
+  // Spaced-repetition state for the revision log.
+  intervalIndex Int       @default(0)
+  lastScore     Float?
+  nextRevisionAt DateTime?
+
+  questions Question[]
+  reviews   RevisionLog[]
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  chapterId String
+  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  prompt    String
+  // Optional model guidance on what a strong answer covers.
+  rubric    String?
+  createdAt DateTime @default(now())
+
+  answers   Answer[]
+}
+
+model Answer {
+  id          String   @id @default(cuid())
+  questionId  String
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  // Path to the uploaded photo of the handwritten answer.
+  imagePath   String
+  // Text transcribed from the handwriting by the vision model.
+  transcript  String?
+  score       Float?
+  feedback    String?
+  createdAt   DateTime @default(now())
+}
+
+model RevisionLog {
+  id         String   @id @default(cuid())
+  chapterId  String
+  chapter    Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  reviewedAt DateTime @default(now())
+  score      Float?
+  // What the next-revision date was set to at this checkpoint.
+  nextDue    DateTime?
+  note       String?
+}
